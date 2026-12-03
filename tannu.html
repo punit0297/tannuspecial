@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little World for Tannu ❤️ | Happy Birthday!</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fredoka:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Confetti Library -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --pink: #ff85a2;
+      --pink-light: #ffe5ec;
+      --lavender: #c8b6ff;
+      --lavender-light: #f3e8ff;
+      --blue: #a2d2ff;
+      --cream: #fffcf7;
+      --gold: #f5b700;
+      --text-dark: #4a3b52;
+      --text-soft: #7a6885;
+      --glass: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.9);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(135deg, #fff5f8 0%, #f5efff 35%, #eef7ff 70%, #fffaf0 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .handwritten {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* Floating Background Elements */
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      bottom: -50px;
+      animation: floatUp linear infinite;
+      opacity: 0.65;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-115vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Glassmorphism Utility */
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid var(--glass-border);
+      border-radius: 28px;
+      box-shadow: 0 12px 35px rgba(180, 140, 200, 0.16);
+    }
+
+    /* ================= 1. OPENING GIFT CURTAIN ================= */
+    #opening-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: radial-gradient(circle at top, #2d1b4e 0%, #4a2568 45%, #8a4f7d 85%, #f4a2b8 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      color: white;
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    #opening-screen.hidden-curtain {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .stars-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .twinkle-star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 2.5s infinite ease-in-out;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    .gift-box-wrapper {
+      position: relative;
+      width: 150px;
+      height: 150px;
+      margin: 28px auto;
+      cursor: pointer;
+      animation: wobbleGift 2.2s infinite ease-in-out;
+    }
+
+    @keyframes wobbleGift {
+      0%, 100% { transform: rotate(0deg) translateY(0); }
+      20% { transform: rotate(-5deg) translateY(-6px); }
+      40% { transform: rotate(5deg) translateY(-6px); }
+      60% { transform: rotate(-3deg) translateY(-3px); }
+      80% { transform: rotate(3deg) translateY(-3px); }
+    }
+
+    .gift-lid {
+      position: absolute;
+      top: 18px;
+      left: 10px;
+      width: 130px;
+      height: 32px;
+      background: linear-gradient(135deg, #ff758f, #ff4d6d);
+      border-radius: 10px;
+      z-index: 3;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .gift-lid::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: #ffd166;
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 34px;
+      z-index: 4;
+      transition: transform 0.6s ease;
+    }
+
+    .gift-base {
+      position: absolute;
+      top: 48px;
+      left: 18px;
+      width: 114px;
+      height: 92px;
+      background: linear-gradient(135deg, #ff8fa3, #ff5c8a);
+      border-radius: 0 0 14px 14px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+
+    .gift-base::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 24px;
+      height: 100%;
+      background: #ffd166;
+    }
+
+    .gift-open .gift-lid {
+      transform: translateY(-55px) rotate(-18deg);
+    }
+    .gift-open .gift-bow {
+      transform: translateX(-50%) translateY(-65px) scale(1.2);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ff758f, #c77dff);
+      color: white;
+      border: none;
+      padding: 15px 32px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 117, 143, 0.45);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 14px 30px rgba(199, 125, 255, 0.55);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* ================= TOP MUSIC PLAYER BAR ================= */
+    .top-bar {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 1000;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid #f3d5e5;
+      color: var(--text-dark);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      transition: all 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: #fff0f5;
+      transform: translateY(-2px);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      background: #ff5c8a;
+      border-radius: 2px;
+    }
+
+    .playing .eq-bar {
+      animation: eqAnim 0.6s infinite alternate ease-in-out;
+    }
+    .playing .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .playing .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqAnim {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    /* ================= SECTIONS LAYOUT ================= */
+    section {
+      position: relative;
+      z-index: 1;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: #5e3a73;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: var(--text-soft);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    /* ================= 2. HERO SECTION ================= */
+    .hero {
+      min-height: 95vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 90px;
+    }
+
+    .date-badge {
+      background: linear-gradient(135deg, #ffe5ec, #f3e8ff);
+      border: 1.5px solid #ffc2d1;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      color: #b5179e;
+      font-size: 0.92rem;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(255, 133, 162, 0.2);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.2rem);
+      background: linear-gradient(135deg, #ff4d6d, #9d4edd, #f5b700);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero p.subtitle {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--text-soft);
+      max-width: 640px;
+      margin-bottom: 32px;
+      line-height: 1.6;
+    }
+
+    .hero-polaroid {
+      background: white;
+      padding: 16px 16px 24px;
+      border-radius: 16px;
+      box-shadow: 0 0 35px rgba(245, 183, 0, 0.35), 0 18px 40px rgba(130, 90, 160, 0.2);
+      border: 3px solid #ffe8a3;
+      width: 280px;
+      transform: rotate(-2deg);
+      animation: gentleFloat 4s ease-in-out infinite;
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: rotate(-2deg) translateY(0); }
+      50% { transform: rotate(2deg) translateY(-10px); }
+    }
+
+    .photo-slot {
+      width: 100%;
+      height: 260px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ffe5ec, #e0c3fc);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= 3. SCRAPBOOK GALLERY ================= */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 28px;
+      padding: 10px;
+    }
+
+    .polaroid-card {
+      background: white;
+      padding: 14px 14px 20px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(110, 80, 140, 0.15);
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid-card:nth-child(odd) { transform: rotate(-2.5deg); }
+    .polaroid-card:nth-child(even) { transform: rotate(2.5deg); }
+
+    .polaroid-card:hover {
+      transform: rotate(0deg) scale(1.05) translateY(-6px);
+      box-shadow: 0 20px 40px rgba(180, 110, 200, 0.28);
+      z-index: 5;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-3deg);
+      width: 85px;
+      height: 24px;
+      background: rgba(255, 182, 193, 0.75);
+      border-left: 2px dashed rgba(255,255,255,0.6);
+      border-right: 2px dashed rgba(255,255,255,0.6);
+      z-index: 2;
+    }
+
+    .polaroid-card .photo-slot {
+      height: 220px;
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 1.55rem;
+      text-align: center;
+      margin-top: 12px;
+      color: #5e3a73;
+    }
+
+    /* ================= 4. INTERACTIVE ENVELOPE & LETTER ================= */
+    .envelope-container {
+      max-width: 640px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .envelope-box {
+      background: linear-gradient(135deg, #ffd6e0, #e7c6ff);
+      border: 3px solid white;
+      border-radius: 24px;
+      padding: 45px 24px;
+      cursor: pointer;
+      box-shadow: 0 16px 36px rgba(185, 130, 200, 0.25);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .envelope-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .heart-seal {
+      width: 68px;
+      height: 68px;
+      background: #ff4d6d;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 14px;
+      box-shadow: 0 8px 20px rgba(255, 77, 109, 0.45);
+      animation: pulseHeart 1.6s infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+
+    .letter-paper {
+      display: none;
+      background: #fffdf9;
+      background-image: repeating-linear-gradient(transparent, transparent 31px, #f3e6f5 32px);
+      border: 2px solid #f5d0e6;
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: left;
+      box-shadow: 0 18px 45px rgba(120, 80, 140, 0.18);
+      line-height: 32px;
+      font-size: 1.12rem;
+      color: #4a3b52;
+      white-space: pre-line;
+      animation: unfoldLetter 0.6s ease forwards;
+    }
+
+    @keyframes unfoldLetter {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ================= 5. WHY YOU ARE AWESOME ================= */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 22px;
+    }
+
+    .awesome-card {
+      padding: 28px 22px;
+      border-radius: 24px;
+      border: 2px solid white;
+      box-shadow: 0 10px 25px rgba(150, 120, 180, 0.12);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .awesome-card:hover {
+      transform: translateY(-8px) rotate(1deg);
+      box-shadow: 0 18px 35px rgba(150, 120, 180, 0.24);
+    }
+
+    .awesome-icon {
+      font-size: 2.5rem;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .awesome-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+      color: #4a2c5e;
+    }
+
+    .awesome-card p {
+      color: #5c4b66;
+      line-height: 1.55;
+      font-size: 0.98rem;
+    }
+
+    /* ================= 6. INTERACTIVE BIRTHDAY CAKE ================= */
+    .cake-stage {
+      text-align: center;
+      padding: 45px 20px;
+    }
+
+    .cake-container {
+      position: relative;
+      width: 260px;
+      height: 230px;
+      margin: 30px auto 25px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .candles-row {
+      display: flex;
+      gap: 28px;
+      margin-bottom: -4px;
+      z-index: 4;
+    }
+
+    .candle {
+      width: 12px;
+      height: 44px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #ff85a2 5px, #ff85a2 10px);
+      border-radius: 4px;
+      position: relative;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .flame {
+      position: absolute;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 22px;
+      background: radial-gradient(circle at bottom, #fff75e 10%, #ff9f1c 60%, #ff5400 100%);
+      border-radius: 50% 50% 35% 35%;
+      box-shadow: 0 0 16px #ffb703, 0 0 30px #fb8500;
+      animation: flicker 0.35s infinite alternate;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .flame.blown-out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      animation: none;
+    }
+
+    @keyframes flicker {
+      0% { transform: translateX(-50%) scale(1) rotate(-3deg); }
+      100% { transform: translateX(-50%) scale(1.12) rotate(3deg); }
+    }
+
+    .cake-layer {
+      border-radius: 16px 16px 8px 8px;
+      position: relative;
+      box-shadow: inset 0 -6px 0 rgba(0,0,0,0.06), 0 6px 15px rgba(0,0,0,0.08);
+    }
+
+    .layer-top {
+      width: 140px;
+      height: 46px;
+      background: linear-gradient(to bottom, #ffd6e0, #ffacc5);
+      z-index: 3;
+    }
+
+    .layer-mid {
+      width: 190px;
+      height: 52px;
+      background: linear-gradient(to bottom, #e7c6ff, #c8b6ff);
+      z-index: 2;
+      margin-top: -4px;
+    }
+
+    .layer-bot {
+      width: 240px;
+      height: 58px;
+      background: linear-gradient(to bottom, #bde0fe, #a2d2ff);
+      z-index: 1;
+      margin-top: -4px;
+    }
+
+    .cake-plate {
+      width: 280px;
+      height: 14px;
+      background: #ffffff;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .wish-reveal {
+      margin-top: 22px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #b5179e;
+      min-height: 40px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.6s ease;
+    }
+
+    .wish-reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= 7. FUN ZONE ================= */
+    .fun-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .fun-box {
+      padding: 28px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 22px;
+      background: #f3e8ff;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 16px 0;
+      border: 2px solid white;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff758f, #c77dff, #f5b700);
+      border-radius: 999px;
+      transition: width 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .balloon-arena {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin: 16px 0;
+    }
+
+    .pop-balloon {
+      font-size: 2.6rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      user-select: none;
+    }
+
+    .pop-balloon:hover {
+      transform: scale(1.2) rotate(8deg);
+    }
+
+    .pop-balloon.popped {
+      transform: scale(0);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .danger-btn {
+      background: linear-gradient(135deg, #ff4d6d, #c9184a);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(201, 24, 74, 0.3);
+      transition: transform 0.2s;
+    }
+
+    .danger-btn:hover { transform: scale(1.06); }
+
+    /* ================= 8. GRAND FINALE ================= */
+    .finale {
+      max-width: 100%;
+      background: radial-gradient(circle at center, #2b194d 0%, #1a0f30 100%);
+      color: white;
+      text-align: center;
+      padding: 90px 20px 60px;
+      margin-top: 50px;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .finale h2 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      background: linear-gradient(135deg, #ffd166, #ff85a2, #c8b6ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 24px 0 14px;
+    }
+
+    .finale-frame {
+      width: 220px;
+      height: 220px;
+      margin: 0 auto;
+      border-radius: 50%;
+      padding: 8px;
+      background: linear-gradient(135deg, #ffd166, #ff758f, #c77dff);
+      box-shadow: 0 0 40px rgba(255, 209, 102, 0.45);
+    }
+
+    .finale-frame .photo-slot {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+    }
+
+    footer {
+      background: #140b24;
+      color: #cbb8dc;
+      text-align: center;
+      padding: 28px 16px;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    /* ================= LIGHTBOX VIEWER ================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 15, 40, 0.82);
+      backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      border-radius: 24px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      text-align: center;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: #ffe5ec;
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Ambient Background -->
+  <div class="floating-bg" id="floating-bg"></div>
+
+  <!-- Top Music Control -->
+  <div class="top-bar">
+    <button class="pill-btn" id="music-toggle-btn" onclick="toggleMusic()">
+      <span class="eq-bars" id="eq-bars">
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+        <span class="eq-bar"></span>
+      </span>
+      <span id="music-label">Play Music</span>
+    </button>
+  </div>
+
+  <!-- ================= 1. OPENING GIFT CURTAIN ================= -->
+  <div id="opening-screen">
+    <div class="stars-layer" id="stars-layer"></div>
+    <p style="font-size: 1.1rem; letter-spacing: 2px; opacity: 0.9;">✨ DECEMBER 3 SPECIAL ✨</p>
+    <h1 style="font-size: clamp(2.4rem, 6vw, 4rem); margin: 12px 0;">HEY TANNU! 🥹</h1>
+    <p style="font-size: 1.2rem; max-width: 460px; opacity: 0.92; line-height: 1.5;">
+      Someone has prepared a little surprise for you...<br>
+      <strong>Are you ready?</strong>
+    </p>
+
+    <div class="gift-box-wrapper" id="gift-box" onclick="openGift()">
+      <div class="gift-bow">🎀</div>
+      <div class="gift-lid"></div>
+      <div class="gift-base"></div>
+    </div>
+
+    <button class="btn-primary" onclick="openGift()">OPEN YOUR GIFT 🎁</button>
+  </div>
+
+  <!-- ================= 2. HERO SECTION ================= -->
+  <section class="hero" id="hero">
+    <div class="date-badge" id="dec3-status">🎂 Loading Birthday Status...</div>
+    <h1>HAPPY BIRTHDAY TANNU! 🎂</h1>
+    <p class="subtitle">
+      Today, the world celebrates someone who makes it a little more beautiful just by being herself.
+    </p>
+
+    <div class="hero-polaroid">
+      <div class="photo-slot">
+        <!-- YAHAN APNI HERO PHOTO KA FILE NAME DALEIN -->
+        <img src="tannu.jpg" alt="Tannu">
+      </div>
+      <p class="handwritten" style="font-size: 1.75rem; margin-top: 10px; color: #5e3a73;">Birthday Queen ✨</p>
+    </div>
+
+    <a href="#gallery" style="text-decoration: none;">
+      <button class="btn-primary">LET'S CELEBRATE YOU! ✨</button>
+    </a>
+  </section>
+
+  <!-- ================= 3. PHOTO SCRAPBOOK GALLERY ================= -->
+  <section id="gallery">
+    <h2 class="section-title">Little Moments, Big Smiles 📸</h2>
+    <p class="section-sub">Click any Polaroid to view it full-size ✨</p>
+
+    <div class="gallery-grid" id="gallery-grid">
+      <!-- Populated automatically from GALLERY_ITEMS below -->
+    </div>
+  </section>
+
+  <!-- ================= 4. INTERACTIVE DIGITAL LETTER ================= -->
+  <section id="letter-section">
+    <h2 class="section-title">A Little Message For You 💌</h2>
+    <p class="section-sub">Tap the heart seal to unfold your birthday note.</p>
+
+    <div class="envelope-container">
+      <div class="envelope-box" id="envelope-box" onclick="openLetter()">
+        <div class="heart-seal">❤️</div>
+        <h3 style="color: #5e3a73; font-size: 1.4rem;">For Tannu — Open Me!</h3>
+        <p style="color: #7a6885; margin-top: 6px;">Click to break the seal ✨</p>
+      </div>
+
+      <div class="letter-paper" id="letter-paper"></div>
+    </div>
+  </section>
+
+  <!-- ================= 5. WHY YOU ARE AWESOME ================= -->
+  <section id="awesome-section">
+    <h2 class="section-title">Why You Are Awesome 🌟</h2>
+    <p class="section-sub">Just a few reminders of why having you as a friend is the best gift.</p>
+
+    <div class="cards-grid">
+      <div class="awesome-card" style="background: #ffe5ec;">
+        <span class="awesome-icon">😊</span>
+        <h3>Your Beautiful Smile</h3>
+        <p>The kind of genuine smile that instantly brightens up even the most boring day.</p>
+      </div>
+      <div class="awesome-card" style="background: #f3e8ff;">
+        <span class="awesome-icon">✨</span>
+        <h3>Your Amazing Personality</h3>
+        <p>Effortlessly cool, warm, and completely authentic—you never pretend to be anyone else.</p>
+      </div>
+      <div class="awesome-card" style="background: #e0fbfc;">
+        <span class="awesome-icon">💗</span>
+        <h3>Your Kind Heart</h3>
+        <p>You care deeply about the people around you and always know how to make others feel valued.</p>
+      </div>
+      <div class="awesome-card" style="background: #fff3b0;">
+        <span class="awesome-icon">😂</span>
+        <h3>Your Funny Moments</h3>
+        <p>From random jokes to uncontrollable laughs, hanging out with you is pure comedy gold.</p>
+      </div>
+      <div class="awesome-card" style="background: #e8f5e9;">
+        <span class="awesome-icon">🌸</span>
+        <h3>Your Positive Energy</h3>
+        <p>You bring good vibes wherever you go and turn ordinary hangouts into core memories.</p>
+      </div>
+      <div class="awesome-card" style="background: #fce4ec;">
+        <span class="awesome-icon">🦋</span>
+        <h3>Simply Being YOU!</h3>
+        <p>No filter needed—the world is genuinely a better, happier place with Tannu in it.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. INTERACTIVE BIRTHDAY CAKE GAME ================= -->
+  <section id="cake-section">
+    <div class="glass-card cake-stage">
+      <h2 class="section-title">MAKE A WISH, TANNU! 🌟</h2>
+      <p class="section-sub" style="margin-bottom: 10px;">Close your eyes, think of your biggest wish, and blow out the candles!</p>
+
+      <div class="cake-container">
+        <div class="candles-row">
+          <div class="candle"><div class="flame" id="flame-1"></div></div>
+          <div class="candle"><div class="flame" id="flame-2"></div></div>
+          <div class="candle"><div class="flame" id="flame-3"></div></div>
+        </div>
+        <div class="cake-layer layer-top"></div>
+        <div class="cake-layer layer-mid"></div>
+        <div class="cake-layer layer-bot"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <button class="btn-primary" id="blow-btn" onclick="blowCandles()">BLOW THE CANDLES 🎂</button>
+      <div class="wish-reveal" id="wish-text">
+        May all your little wishes turn into beautiful realities. ❤️
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 7. FUN ZONE ================= -->
+  <section id="fun-zone">
+    <h2 class="section-title">Tannu's Birthday Fun Zone 🎉</h2>
+    <p class="section-sub">Interactive mini-surprises just to make you laugh!</p>
+
+    <div class="fun-grid">
+      <div class="glass-card fun-box">
+        <h3>✨ Friendship Compliment Machine</h3>
+        <p id="compliment-display" style="margin: 16px 0; font-weight: 600; color: #7b2cbf; min-height: 48px;">
+          Click below for an official Tannu fact!
+        </p>
+        <button class="btn-primary" style="padding: 10px 22px; font-size: 0.95rem;" onclick="generateCompliment()">
+          Give Me a Compliment 🎲
+        </button>
+      </div>
+
+      <div class="glass-card fun-box">
+        <h3>📊 How Special Are You?</h3>
+        <div class="meter-track">
+          <div class="meter-fill" id="special-meter"></div>
+        </div>
+        <p id="meter-label" style="font-weight: 700; margin-bottom: 12px; color: #ff4d6d;">Ready to scan...</p>
+        <button class="btn-primary" style="padding: 10px 22px; font-size: 0.95rem;" onclick="runSpecialMeter()">
+          Calculate Awesomeness 🚀
+        </button>
+      </div>
+
+      <div class="glass-card fun-box">
+        <h3>🚨 Top Secret Button</h3>
+        <p id="danger-msg" style="margin: 16px 0; font-weight: 600; color: #5e3a73; min-height: 48px;">
+          Seriously, do NOT press the red button.
+        </p>
+        <button class="danger-btn" onclick="dontClickMe()">DON'T CLICK THIS! 🚫</button>
+      </div>
+
+      <div class="glass-card fun-box">
+        <h3>🎈 Pop the Birthday Balloons!</h3>
+        <div class="balloon-arena" id="balloon-arena">
+          <span class="pop-balloon" onclick="popBalloon(this)">🎈</span>
+          <span class="pop-balloon" onclick="popBalloon(this)">🎈</span>
+          <span class="pop-balloon" onclick="popBalloon(this)">🎈</span>
+          <span class="pop-balloon" onclick="popBalloon(this)">🎈</span>
+          <span class="pop-balloon" onclick="popBalloon(this)">🎈</span>
+        </div>
+        <small id="balloon-status" style="color: #7a6885;">Pop all 5 for a mini confetti shower!</small>
+      </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 32px;">
+      <span onclick="revealSecretHeart()" style="cursor: pointer; font-size: 1.5rem; opacity: 0.55;" title="Secret Heart">💖</span>
+      <p id="secret-heart-msg" style="display: none; margin-top: 8px; font-weight: 700; color: #b5179e;">
+        🎉 VIP Secret Unlocked: You officially get unlimited birthday treats today!
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= 8. GRAND FINALE ================= -->
+  <div class="finale">
+    <div class="finale-frame">
+      <div class="photo-slot">
+        <!-- GRAND FINALE PHOTO -->
+        <img src="tannu.jpg" alt="Tannu">
+      </div>
+    </div>
+
+    <h2>THIS LITTLE WORLD WAS MADE JUST FOR YOU, TANNU! ❤️</h2>
+    <p style="max-width: 580px; margin: 0 auto 10px; font-size: 1.15rem; color: #f3e8ff; line-height: 1.6;">
+      Never stop smiling. Never stop shining. Keep being the wonderful person you are.
+    </p>
+    <p style="font-size: 1.4rem; font-weight: 700; color: #ffd166; margin-bottom: 30px;">
+      HAPPY BIRTHDAY ONCE AGAIN! 🎂
+    </p>
+
+    <button class="btn-primary" onclick="reliveMagic()">RELIVE THE MAGIC ✨</button>
+  </div>
+
+  <footer>
+    <p>Made with lots of creativity, friendship &amp; good wishes. ❤️</p>
+    <p><strong>Specially created for Tannu.</strong></p>
+  </footer>
+
+  <!-- ================= LIGHTBOX VIEWER ================= -->
+  <div class="modal-overlay" id="lightbox-modal" onclick="closeModal('lightbox-modal')">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <button class="close-modal" onclick="closeModal('lightbox-modal')">✕</button>
+      <div id="lightbox-content" style="margin-top: 10px;"></div>
+      <p id="lightbox-caption" class="handwritten" style="font-size: 2rem; color: #5e3a73; margin-top: 12px;"></p>
+    </div>
+  </div>
+
+  <!-- YAHAN APNE BACKGROUND SONG KA FILE NAME DALEIN -->
+  <audio id="bg-audio" src="song.mp3" loop></audio>
+
+  <script>
+    /* ================= YAHAN APNI PHOTOS AUR CAPTIONS SET KAREIN ================= */
+    const GALLERY_ITEMS = [
+      { caption: "That iconic smile ✨", img: "tannu1.jpg" },
+      { caption: "Main character energy 🌸", img: "tannu.jpg" },
+      { caption: "Unforgettable laughs 😂", img: "tannu2.jpg" },
+      { caption: "Pure sunshine vibes ☀️", img: "tannu3.jpg" }
+    ];
+
+    const LETTER_TEXT = `Hey Tannu! ❤️
+
+First of all, HAPPY BIRTHDAY!
+I just wanted to make something a little different for your special day. You deserve all the happiness, laughter, success and beautiful moments life has to offer.
+
+Keep smiling, keep being your amazing self, and never let that beautiful spark fade.
+May this new chapter bring you countless reasons to smile, unforgettable memories and dreams coming true.
+
+Enjoy your day to the fullest. You deserve it!
+Once again, Happy Birthday, Tannu! 🎂✨`;
+
+    const COMPLIMENTS = [
+      "Scientifically proven: Tannu makes every group chat 10x funnier! 😂",
+      "Warning: Tannu's smile has been known to cure bad moods instantly. ✨",
+      "If friendship had an MVP trophy, your name would already be engraved on it! 🏆",
+      "100% genuine, 0% fake—the rarest kind of friend to find! 🦋",
+      "December 3 is officially the coolest day on the calendar! 🎂"
+    ];
+
+    /* ================= INIT FLOATING PARTICLES & STARS ================= */
+    function initDecorations() {
+      const bg = document.getElementById('floating-bg');
+      const emojis = ['🌸', '🦋', '✨', '💖', '⭐', '🌷'];
+      for (let i = 0; i < 22; i++) {
+        const span = document.createElement('span');
+        span.className = 'float-item';
+        span.textContent = emojis[i % emojis.length];
+        span.style.left = Math.random() * 100 + 'vw';
+        span.style.fontSize = (14 + Math.random() * 16) + 'px';
+        span.style.animationDuration = (10 + Math.random() * 12) + 's';
+        span.style.animationDelay = (Math.random() * 10) + 's';
+        bg.appendChild(span);
+      }
+
+      const starsLayer = document.getElementById('stars-layer');
+      for (let i = 0; i < 45; i++) {
+        const star = document.createElement('div');
+        star.className = 'twinkle-star';
+        const size = (2 + Math.random() * 4) + 'px';
+        star.style.width = size;
+        star.style.height = size;
+        star.style.top = Math.random() * 100 + '%';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.animationDelay = (Math.random() * 3) + 's';
+        starsLayer.appendChild(star);
+      }
+    }
+
+    /* ================= DECEMBER 3 DATE-AWARE LOGIC ================= */
+    function updateDecember3Status() {
+      const badge = document.getElementById('dec3-status');
+      const now = new Date();
+      const currentYear = now.getFullYear();
+      const month = now.getMonth();
+      const day = now.getDate();
+
+      if (month === 11 && day === 3) {
+        badge.innerHTML = "🎉 IT'S DECEMBER 3 — OFFICIAL BIRTHDAY CELEBRATION MODE! 🎂";
+      } else if (month === 11 && day > 3) {
+        badge.innerHTML = "Hope your birthday was magical, Tannu! ❤️";
+      } else {
+        const target = new Date(currentYear, 11, 3);
+        const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+        badge.innerHTML = `⏳ ${diffDays} Day(s) Until Tannu's Birthday (Dec 3)! ✨`;
+      }
+    }
+
+    /* ================= RENDER SCRAPBOOK GALLERY ================= */
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+      GALLERY_ITEMS.forEach((item) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card';
+        card.onclick = () => openLightbox(item);
+
+        card.innerHTML = `
+          <div class="washi-tape"></div>
+          <div class="photo-slot"><img src="${item.img}" alt="${item.caption}"></div>
+          <p class="polaroid-caption">${item.caption}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ================= AUDIO ENGINE (MP3 + SYNTH FALLBACK) ================= */
+    let audioCtx = null;
+    let isPlaying = false;
+    let synthInterval = null;
+
+    const MELODY = [
+      [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [349.23, 0.6], [329.63, 1.0],
+      [261.63, 0.3], [261.63, 0.3], [293.66, 0.6], [261.63, 0.6], [392.00, 0.6], [349.23, 1.0]
+    ];
+
+    function playMelodyLoop() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      let step = 0;
+      const playNote = () => {
+        if (!isPlaying) return;
+        const [freq, dur] = MELODY[step % MELODY.length];
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + dur);
+        step++;
+      };
+
+      playNote();
+      synthInterval = setInterval(playNote, 550);
+    }
+
+    function startMusic() {
+      if (isPlaying) return;
+      isPlaying = true;
+      document.getElementById('eq-bars').classList.add('playing');
+      document.getElementById('music-label').textContent = 'Pause Music';
+
+      const bgAudio = document.getElementById('bg-audio');
+      bgAudio.play().catch(() => {
+        // Agar song.mp3 folder mein nahi hai toh automatic music-box melody bajegi
+        playMelodyLoop();
+      });
+    }
+
+    function stopMusic() {
+      isPlaying = false;
+      document.getElementById('eq-bars').classList.remove('playing');
+      document.getElementById('music-label').textContent = 'Play Music';
+      clearInterval(synthInterval);
+      document.getElementById('bg-audio').pause();
+    }
+
+    function toggleMusic() {
+      isPlaying ? stopMusic() : startMusic();
+    }
+
+    /* ================= INTERACTIONS ================= */
+    function openGift() {
+      const box = document.getElementById('gift-box');
+      box.classList.add('gift-open');
+      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 } });
+      startMusic();
+
+      setTimeout(() => {
+        document.getElementById('opening-screen').classList.add('hidden-curtain');
+      }, 650);
+    }
+
+    function reliveMagic() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const screen = document.getElementById('opening-screen');
+      const box = document.getElementById('gift-box');
+      box.classList.remove('gift-open');
+      screen.classList.remove('hidden-curtain');
+    }
+
+    let letterOpened = false;
+    function openLetter() {
+      if (letterOpened) return;
+      letterOpened = true;
+      document.getElementById('envelope-box').style.display = 'none';
+      const paper = document.getElementById('letter-paper');
+      paper.style.display = 'block';
+
+      let i = 0;
+      const typeTimer = setInterval(() => {
+        paper.textContent += LETTER_TEXT.charAt(i);
+        i++;
+        if (i >= LETTER_TEXT.length) clearInterval(typeTimer);
+      }, 24);
+    }
+
+    function blowCandles() {
+      ['flame-1', 'flame-2', 'flame-3'].forEach(id => {
+        document.getElementById(id).classList.add('blown-out');
+      });
+      document.getElementById('wish-text').classList.add('show');
+      document.getElementById('blow-btn').textContent = 'WISH MADE! ✨';
+
+      confetti({ particleCount: 140, spread: 100, origin: { y: 0.55 } });
+      setTimeout(() => confetti({ particleCount: 90, angle: 60, spread: 70, origin: { x: 0 } }), 350);
+      setTimeout(() => confetti({ particleCount: 90, angle: 120, spread: 70, origin: { x: 1 } }), 550);
+    }
+
+    function generateCompliment() {
+      const pick = COMPLIMENTS[Math.floor(Math.random() * COMPLIMENTS.length)];
+      document.getElementById('compliment-display').textContent = pick;
+    }
+
+    function runSpecialMeter() {
+      const fill = document.getElementById('special-meter');
+      const label = document.getElementById('meter-label');
+      fill.style.width = '100%';
+      label.textContent = 'Scanning awesomeness...';
+      setTimeout(() => {
+        label.textContent = '100% — OFF THE CHARTS! 🌟';
+        confetti({ particleCount: 50, spread: 60 });
+      }, 1400);
+    }
+
+    function dontClickMe() {
+      document.getElementById('danger-msg').innerHTML =
+        "😂 I KNEW you'd click it! Curiosity level: 100/100. Happy Birthday, troublemaker!";
+      confetti({ particleCount: 45, spread: 50 });
+    }
+
+    let poppedCount = 0;
+    function popBalloon(el) {
+      if (el.classList.contains('popped')) return;
+      el.classList.add('popped');
+      poppedCount++;
+      if (poppedCount === 5) {
+        document.getElementById('balloon-status').textContent = "🎉 All popped! You're unstoppable!";
+        confetti({ particleCount: 80, spread: 70 });
+      }
+    }
+
+    function revealSecretHeart() {
+      document.getElementById('secret-heart-msg').style.display = 'block';
+      confetti({ particleCount: 60, spread: 65 });
+    }
+
+    /* ================= LIGHTBOX VIEWER ================= */
+    function openLightbox(item) {
+      const content = document.getElementById('lightbox-content');
+      content.innerHTML = `<img src="${item.img}" style="max-width:100%; border-radius:14px;">`;
+      document.getElementById('lightbox-caption').textContent = item.caption;
+      document.getElementById('lightbox-modal').classList.add('active');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('active');
+    }
+
+    /* ================= BOOT ================= */
+    initDecorations();
+    updateDecember3Status();
+    renderGallery();
+  </script>
+</body>
+</html>
